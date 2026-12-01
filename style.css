@@ -1,0 +1,800 @@
+/* VARIÁVEIS DE CORES E TIPOGRAFIA */
+:root {
+  --cor-primaria: #0F4C81;
+  --cor-primaria-escura: #093256;
+  --cor-secundaria: #1B7A5E;
+  --cor-secundaria-clara: #E6F4EF;
+  --cor-fundo: #F4F7FA;
+  --cor-cartao: #FFFFFF;
+  --cor-texto: #1A202C;
+  --cor-texto-suave: #4A5568;
+  --cor-borda: #CBD5E1;
+  --cor-alerta: #B45309;
+  --cor-alerta-fundo: #FEF3C7;
+  --cor-perigo: #B91C1C;
+  --cor-perigo-fundo: #FEE2E2;
+  --tamanho-base: 18px;
+}
+
+/* RESET E BASE ACESSÍVEL */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: var(--tamanho-base);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Atkinson Hyperlegible', Arial, sans-serif;
+  background-color: var(--cor-fundo);
+  color: var(--cor-texto);
+  line-height: 1.5;
+  min-height: 100vh;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+*:focus-visible {
+  outline: 3px solid #D97706;
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+/* =========================================================
+   PÁGINA DE ENTRADA (LOGIN E CADASTRO)
+   ========================================================= */
+.tela-login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  background: linear-gradient(180deg, #E6EEF6 0%, var(--cor-fundo) 100%);
+}
+
+.container-login {
+  width: 100%;
+  max-width: 520px;
+}
+
+.cabecalho-login {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.logo-icone-grande {
+  display: inline-block;
+  font-size: 2.8rem;
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+  border-radius: 18px;
+  padding: 0.4rem 0.85rem;
+  margin-bottom: 0.5rem;
+}
+
+.cabecalho-login h1 {
+  font-size: 2rem;
+  color: var(--cor-primaria);
+}
+
+.cabecalho-login p {
+  color: var(--cor-texto-suave);
+  margin-top: 0.35rem;
+}
+
+.abas-auth {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.btn-aba-auth {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.85rem 0.5rem;
+  border-radius: 12px;
+  border: 2px solid var(--cor-primaria);
+  background: #FFFFFF;
+  color: var(--cor-primaria);
+  cursor: pointer;
+  min-height: 54px;
+}
+
+.btn-aba-auth.ativa {
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+}
+
+.alerta-auth {
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+  border: 2px solid var(--cor-perigo);
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.campo-senha-wrapper {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.campo-senha-wrapper input {
+  flex: 1;
+}
+
+.btn-mostrar-senha {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0 0.9rem;
+  border-radius: 10px;
+  border: 2px solid var(--cor-borda);
+  background: #F1F5F9;
+  color: var(--cor-texto);
+  cursor: pointer;
+  min-height: 54px;
+}
+
+/* =========================================================
+   SISTEMA PRINCIPAL
+   ========================================================= */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.cabecalho {
+  background-color: var(--cor-primaria);
+  color: #FFFFFF;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.cabecalho-conteudo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  gap: 1rem;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.logo-icone {
+  font-size: 2.2rem;
+  background: #FFFFFF;
+  border-radius: 12px;
+  padding: 0.25rem 0.5rem;
+}
+
+.marca h1 {
+  font-size: 1.75rem;
+  line-height: 1.1;
+}
+
+.subtitulo-header {
+  font-size: 0.95rem;
+  color: #E2E8F0;
+}
+
+.controles-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.btn-fonte,
+.btn-sair,
+.btn-menu-mobile {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 0.55rem 0.95rem;
+  border-radius: 10px;
+  border: 2px solid #FFFFFF;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.btn-fonte {
+  background: #FFFFFF;
+  color: var(--cor-primaria);
+}
+
+.btn-sair {
+  background: var(--cor-perigo);
+  border-color: #FCA5A5;
+  color: #FFFFFF;
+}
+
+.btn-menu-mobile {
+  display: none;
+  background: transparent;
+  color: #FFFFFF;
+}
+
+/* NAVEGAÇÃO */
+.navegacao {
+  background-color: var(--cor-primaria-escura);
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.lista-menu {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.link-nav {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  background: transparent;
+  color: #FFFFFF;
+  border: none;
+  padding: 0.75rem 1.1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 48px;
+}
+
+.link-nav:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.link-nav.ativo {
+  background: var(--cor-secundaria);
+  color: #FFFFFF;
+}
+
+/* CONTEÚDO PRINCIPAL E CARTÕES */
+.conteudo-principal {
+  flex: 1;
+  padding-top: 1.5rem;
+  padding-bottom: 2.5rem;
+}
+
+h2 {
+  font-size: 1.55rem;
+  color: var(--cor-primaria);
+  margin-bottom: 1rem;
+}
+
+h3 {
+  font-size: 1.2rem;
+  margin-bottom: 0.9rem;
+  color: var(--cor-texto);
+}
+
+h4 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--cor-texto);
+}
+
+.cartao {
+  background: var(--cor-cartao);
+  border: 2px solid var(--cor-borda);
+  border-radius: 14px;
+  padding: 1.35rem;
+  margin-bottom: 1.35rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* SUBTÍTULO INTERNO NO FORMULÁRIO DE DOSES */
+.subtitulo-bloco-form {
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 2px dashed var(--cor-borda);
+}
+
+.subtitulo-bloco-form h4 {
+  color: var(--cor-primaria);
+  margin-bottom: 0.25rem;
+}
+
+/* CARTÃO DE TENDÊNCIAS DO HISTÓRICO */
+.cartao-tendencias {
+  background: #FFFBEB;
+  border-color: #F59E0B;
+  border-width: 3px;
+}
+
+.topo-tendencias {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.topo-tendencias h3 {
+  margin-bottom: 0;
+  color: #92400E;
+}
+
+.selo-dinamico {
+  background: #F59E0B;
+  color: #FFFFFF;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+}
+
+.lista-tendencias {
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.lista-tendencias li {
+  color: #78350F;
+  font-weight: 700;
+}
+
+/* GRADE DE PERFIS */
+.grade-perfis {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+}
+
+.btn-perfil {
+  font-family: inherit;
+  text-align: left;
+  background: #F8FAFC;
+  border: 2px solid var(--cor-borda);
+  border-radius: 12px;
+  padding: 0.9rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-height: 76px;
+}
+
+.btn-perfil strong {
+  font-size: 1.1rem;
+  color: var(--cor-primaria);
+}
+
+.btn-perfil span {
+  font-size: 0.88rem;
+  color: var(--cor-texto-suave);
+}
+
+.btn-perfil.ativo {
+  background: var(--cor-secundaria-clara);
+  border-color: var(--cor-secundaria);
+  border-width: 3px;
+}
+
+.btn-perfil.ativo strong {
+  color: var(--cor-secundaria);
+}
+
+/* GRADE DE MEDIÇÃO */
+.grade-medicao {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 1.35rem;
+  align-items: stretch;
+}
+
+.campo-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+}
+
+.campo-grupo label {
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.campo-grupo input,
+.campo-grupo select {
+  font-family: inherit;
+  font-size: 1.1rem;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  min-height: 54px;
+  background: #FFFFFF;
+  color: var(--cor-texto);
+}
+
+#input-glicemia {
+  font-size: 1.75rem;
+  font-weight: 700;
+  min-height: 66px;
+  border-color: var(--cor-primaria);
+}
+
+.linha-dupla {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.85rem;
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.btn-acao-linha {
+  grid-column: 1 / -1;
+}
+
+.btn-primario-grande {
+  width: 100%;
+  font-family: inherit;
+  font-size: 1.1rem;
+  font-weight: 700;
+  background: var(--cor-secundaria);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 12px;
+  padding: 0.95rem;
+  min-height: 58px;
+  cursor: pointer;
+}
+
+.btn-primario-grande:hover {
+  background: #145E48;
+}
+
+/* CARTÃO DE RESULTADO */
+.cartao-resultado {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #F8FAFC;
+  border-width: 3px;
+}
+
+.rotulo-resultado {
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: #E2E8F0;
+}
+
+.resumo-aplicacao {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.65rem;
+  margin-top: 0.9rem;
+  text-align: left;
+}
+
+.item-aplicacao {
+  background: rgba(255, 255, 255, 0.9);
+  border: 2px solid var(--cor-borda);
+  border-radius: 10px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.rotulo-item {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--cor-texto-suave);
+  letter-spacing: 0.03em;
+}
+
+.item-aplicacao strong {
+  font-size: 1rem;
+  color: var(--cor-primaria);
+}
+
+.valor-insulina {
+  font-size: 2.35rem;
+  font-weight: 700;
+  color: var(--cor-primaria);
+  margin: 0.85rem 0;
+  line-height: 1.15;
+}
+
+.orientacao-resultado {
+  font-size: 1rem;
+  color: var(--cor-texto);
+  max-width: 40ch;
+}
+
+.caixa-ajuste-rapido {
+  width: 100%;
+  margin-top: 0.9rem;
+  padding: 0.85rem;
+  border-radius: 10px;
+  background: #FFFFFF;
+  border: 2px dashed var(--cor-primaria);
+  text-align: left;
+}
+
+.caixa-ajuste-rapido p {
+  font-size: 0.92rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--cor-primaria);
+}
+
+.botoes-ajuste-rapido {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.btn-mini-ajuste {
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 0.85rem;
+  cursor: pointer;
+}
+
+.caixa-regras-ativas {
+  width: 100%;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: 2px solid var(--cor-borda);
+  text-align: left;
+}
+
+.caixa-regras-ativas ul {
+  padding-left: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.94rem;
+}
+
+.estado-normal {
+  background: var(--cor-secundaria-clara);
+  border-color: var(--cor-secundaria);
+}
+.estado-normal .valor-insulina {
+  color: var(--cor-secundaria);
+}
+
+.estado-alerta {
+  background: var(--cor-alerta-fundo);
+  border-color: var(--cor-alerta);
+}
+.estado-alerta .valor-insulina {
+  color: var(--cor-alerta);
+}
+
+.estado-perigo {
+  background: var(--cor-perigo-fundo);
+  border-color: var(--cor-perigo);
+}
+.estado-perigo .valor-insulina {
+  color: var(--cor-perigo);
+}
+
+/* TABELAS E HISTÓRICO */
+.topo-secao {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.acoes-historico {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.btn-secundario {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  background: #FFFFFF;
+  color: var(--cor-primaria);
+  border: 2px solid var(--cor-primaria);
+  border-radius: 10px;
+  padding: 0.6rem 1rem;
+  min-height: 48px;
+  cursor: pointer;
+}
+
+.cartao-edicao {
+  border-color: var(--cor-primaria);
+  background: #F0F7FF;
+}
+
+.resumo-numeros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1rem;
+  font-weight: 700;
+}
+
+.tabela-responsiva {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.tabela-dados {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+
+.tabela-dados th,
+.tabela-dados td {
+  padding: 0.8rem;
+  border: 1px solid var(--cor-borda);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.tabela-dados th {
+  background: var(--cor-primaria);
+  color: #FFFFFF;
+}
+
+.coluna-destaque {
+  background-color: var(--cor-secundaria-clara) !important;
+  color: var(--cor-texto) !important;
+  font-weight: 700;
+}
+
+.acoes-linha-tabela {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.btn-editar {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: #E0F2FE;
+  color: var(--cor-primaria);
+  border: 1px solid var(--cor-primaria);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.btn-excluir {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 700;
+  background: var(--cor-perigo-fundo);
+  color: var(--cor-perigo);
+  border: 1px solid var(--cor-perigo);
+  border-radius: 8px;
+  padding: 0.45rem 0.7rem;
+  min-height: 40px;
+  cursor: pointer;
+}
+
+.texto-apoio {
+  margin-bottom: 1rem;
+  color: var(--cor-texto-suave);
+}
+
+/* AVISO TOAST */
+.aviso-toast {
+  background: var(--cor-primaria-escura);
+  color: #FFFFFF;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  border-left: 6px solid var(--cor-secundaria);
+}
+
+/* RODAPÉ */
+.rodape {
+  background: #E2E8F0;
+  color: var(--cor-texto);
+  padding: 1.5rem 0;
+  border-top: 2px solid var(--cor-borda);
+  font-size: 0.92rem;
+}
+
+.rodape-menor {
+  margin-top: 0.4rem;
+  color: var(--cor-texto-suave);
+}
+
+/* =========================================================
+   RESPONSIVIDADE
+   ========================================================= */
+@media (max-width: 860px) {
+  .btn-menu-mobile {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .navegacao {
+    display: none;
+  }
+
+  .navegacao.menu-aberto {
+    display: block;
+  }
+
+  .lista-menu {
+    flex-direction: column;
+    padding: 0.75rem 0;
+  }
+
+  .link-nav {
+    width: 100%;
+    text-align: left;
+    font-size: 1.1rem;
+    padding: 0.9rem 1rem;
+  }
+
+  .grade-perfis {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .grade-medicao,
+  .form-grid-2,
+  .resumo-aplicacao {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 520px) {
+  .grade-perfis,
+  .linha-dupla {
+    grid-template-columns: 1fr;
+  }
+
+  .valor-insulina {
+    font-size: 2.1rem;
+  }
+}

@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="GlicoHora - Controle individual e inteligente de glicemia, Lantus e Humalog com análise de histórico.">
+  <title>GlicoHora — Controle Dinâmico de Glicemia e Insulina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       PÁGINA DE ENTRADA (PRIMEIRA TELA VISÍVEL DO SITE)
+       ========================================================= -->
+  <main id="tela-autenticacao" class="tela-login" aria-labelledby="titulo-login">
+    <div class="container-login">
+      <header class="cabecalho-login">
+        <span class="logo-icone-grande" aria-hidden="true">💧</span>
+        <h1 id="titulo-login">GlicoHora</h1>
+        <p>Seu diário individual de glicemia e insulina. Entre com seu nome e senha para proteger seus dados.</p>
+      </header>
+
+      <nav class="abas-auth" aria-label="Escolha entre entrar ou criar uma conta">
+        <button type="button" id="aba-entrar" class="btn-aba-auth ativa" aria-selected="true">
+          Entrar na Minha Conta
+        </button>
+        <button type="button" id="aba-cadastrar" class="btn-aba-auth" aria-selected="false">
+          Criar Nova Conta
+        </button>
+      </nav>
+
+      <div id="mensagem-auth" class="alerta-auth" role="alert" hidden></div>
+
+      <!-- Formulário de Login -->
+      <section id="card-login" class="cartao" aria-label="Acessar conta existente">
+        <h2>Acessar meus registros</h2>
+        <form id="form-login">
+          <div class="campo-grupo">
+            <label for="login-nome">Seu Nome:</label>
+            <input type="text" id="login-nome" autocomplete="username" placeholder="Ex: Maria Silva" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="login-senha">Sua Senha:</label>
+            <div class="campo-senha-wrapper">
+              <input type="password" id="login-senha" autocomplete="current-password" placeholder="Digite sua senha" required>
+              <button type="button" class="btn-mostrar-senha" data-alvo="login-senha" aria-label="Mostrar ou ocultar senha">
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" class="btn-primario-grande">Entrar no GlicoHora</button>
+        </form>
+      </section>
+
+      <!-- Formulário de Cadastro -->
+      <section id="card-cadastro" class="cartao" aria-label="Criar nova conta individual" hidden>
+        <h2>Criar conta individual</h2>
+        <form id="form-cadastro">
+          <div class="campo-grupo">
+            <label for="cad-nome">Nome completo ou apelido:</label>
+            <input type="text" id="cad-nome" autocomplete="username" placeholder="Ex: José Santos" required>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cad-senha">Crie uma senha (mínimo 4 caracteres):</label>
+            <div class="campo-senha-wrapper">
+              <input type="password" id="cad-senha" minlength="4" autocomplete="new-password" placeholder="Ex: 1234" required>
+              <button type="button" class="btn-mostrar-senha" data-alvo="cad-senha" aria-label="Mostrar ou ocultar senha">
+                Mostrar
+              </button>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cad-perfil">Seu perfil inicial de tratamento:</label>
+            <select id="cad-perfil">
+              <option value="personalizado" selected>Minha Tabela (Lantus + Humalog Dinâmico)</option>
+              <option value="sensivel">Sensível (Idosos, magros ou renais)</option>
+              <option value="padrao">Padrão (Maioria dos adultos)</option>
+              <option value="resistente">Resistente (Obesos ou uso de corticoide)</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn-primario-grande">Criar Conta e Entrar</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <!-- =========================================================
+       APLICAÇÃO PRINCIPAL (VISÍVEL APENAS APÓS LOGIN)
+       ========================================================= -->
+  <div id="app-principal" class="app-wrapper" hidden>
+
+    <header class="cabecalho">
+      <div class="container cabecalho-conteudo">
+        <div class="marca">
+          <span class="logo-icone" aria-hidden="true">💧</span>
+          <div>
+            <h1>GlicoHora</h1>
+            <p class="subtitulo-header">Olá, <strong id="nome-usuario-logado">Paciente</strong></p>
+          </div>
+        </div>
+
+        <div class="controles-topo">
+          <button type="button" id="btn-aumentar-fonte" class="btn-fonte" aria-label="Aumentar tamanho da letra">
+            Aumentar Letra
+          </button>
+
+          <button type="button" id="btn-sair" class="btn-sair">
+            Sair da Conta
+          </button>
+
+          <button type="button" id="btn-menu-mobile" class="btn-menu-mobile" aria-expanded="false" aria-controls="menu-principal">
+            <span aria-hidden="true">☰</span> Menu
+          </button>
+        </div>
+      </div>
+
+      <nav id="menu-principal" class="navegacao" aria-label="Menu principal do sistema">
+        <div class="container">
+          <ul class="lista-menu">
+            <li><button type="button" class="link-nav ativo" data-secao="secao-medir">1. Medir e Calcular</button></li>
+            <li><button type="button" class="link-nav" data-secao="secao-historico">2. Meu Histórico</button></li>
+            <li><button type="button" class="link-nav" data-secao="secao-tabela">3. Tabela Médica</button></li>
+            <li><button type="button" class="link-nav" data-secao="secao-personalizar">4. Minha Tabela</button></li>
+          </ul>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container conteudo-principal">
+      <div id="aviso-sistema" class="aviso-toast" role="status" aria-live="polite" hidden></div>
+
+      <!-- =========================================================
+           SEÇÃO 1: MEDIR E CALCULAR (COM ANÁLISE DE HISTÓRICO)
+           ========================================================= -->
+      <section id="secao-medir" aria-labelledby="titulo-medir">
+        <h2 id="titulo-medir">Registrar Glicemia e Calcular Insulina</h2>
+
+        <!-- Painel de Alertas do Histórico -->
+        <article id="painel-alertas-historico" class="cartao cartao-tendencias" aria-live="polite" hidden>
+          <div class="topo-tendencias">
+            <h3>📊 Alertas Baseados nos Seus Dias Anteriores</h3>
+            <span class="selo-dinamico">Análise Automática</span>
+          </div>
+          <ul id="lista-alertas-historico" class="lista-tendencias"></ul>
+        </article>
+
+        <!-- Escolha do Perfil -->
+        <article class="cartao">
+          <h3>Passo 1: Qual tabela de cálculo usar?</h3>
+          <div class="grade-perfis" role="radiogroup" aria-label="Escolha o perfil de sensibilidade à insulina">
+            <button type="button" class="btn-perfil" data-perfil="personalizado">
+              <strong>Minha Tabela</strong>
+              <span>Lantus e Humalog com histórico</span>
+            </button>
+            <button type="button" class="btn-perfil" data-perfil="sensivel">
+              <strong>Sensível</strong>
+              <span>Idosos, desnutridos ou renais</span>
+            </button>
+            <button type="button" class="btn-perfil" data-perfil="padrao">
+              <strong>Padrão</strong>
+              <span>Maioria dos adultos</span>
+            </button>
+            <button type="button" class="btn-perfil" data-perfil="resistente">
+              <strong>Resistente</strong>
+              <span>Obesos ou uso de corticoide</span>
+            </button>
+          </div>
+        </article>
+
+        <!-- Grade Responsiva: Formulário + Resultado -->
+        <div class="grade-medicao">
+          <article class="cartao">
+            <h3>Passo 2: Digite o valor e o momento</h3>
+            <form id="form-glicemia">
+              <div class="campo-grupo">
+                <label for="input-glicemia">Glicemia Capilar (mg/dL):</label>
+                <input type="number" id="input-glicemia" inputmode="numeric" min="20" max="900" placeholder="Ex: 70 ou 195" required>
+              </div>
+
+              <div class="linha-dupla">
+                <div class="campo-grupo">
+                  <label for="input-data">Dia da medição:</label>
+                  <input type="date" id="input-data" required>
+                </div>
+                <div class="campo-grupo">
+                  <label for="input-hora">Horário:</label>
+                  <input type="time" id="input-hora" required>
+                </div>
+              </div>
+
+              <div class="campo-grupo">
+                <label for="input-momento">Momento da medição / aplicação:</label>
+                <select id="input-momento">
+                  <optgroup label="Jejum / Período Basal (Lantus e Humalog)">
+                    <option value="Jejum (Ao acordar)">Jejum (Ao acordar)</option>
+                    <option value="Noite">Noite</option>
+                    <option value="Madrugada">Madrugada</option>
+                  </optgroup>
+                  <optgroup label="Antes das Refeições (Humalog)">
+                    <option value="Antes do Café da Manhã">Antes do Café da Manhã</option>
+                    <option value="Antes do Almoço">Antes do Almoço</option>
+                    <option value="Antes do Jantar">Antes do Jantar</option>
+                  </optgroup>
+                  <optgroup label="2 Horas Após as Refeições (Avaliação Humalog)">
+                    <option value="2h após Café da Manhã">2h após Café da Manhã</option>
+                    <option value="2h após Almoço">2h após Almoço</option>
+                    <option value="2h após Jantar">2h após Jantar</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <div class="campo-grupo" id="grupo-situacao-refeicao">
+                <label for="input-situacao-refeicao">Como está sua refeição agora?</label>
+                <select id="input-situacao-refeicao">
+                  <option value="normal">Refeição normal / Completa</option>
+                  <option value="sem-refeicao">Sem refeição (Não vou comer)</option>
+                  <option value="comeu-mal">Comeu mal / Pouca comida</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn-primario-grande">
+                Calcular e Salvar no Meu Histórico
+              </button>
+            </form>
+          </article>
+
+          <!-- Cartão de Resultado em Destaque -->
+          <article class="cartao cartao-resultado" id="caixa-resultado" aria-live="polite">
+            <h3>Passo 3: O que Fazer Agora</h3>
+            <p class="rotulo-resultado" id="status-glicemia">Digite sua glicemia ao lado</p>
+
+            <div class="resumo-aplicacao" aria-label="Resumo da aplicação">
+              <div class="item-aplicacao">
+                <span class="rotulo-item">INSULINA:</span>
+                <strong id="qual-insulina">--</strong>
+              </div>
+              <div class="item-aplicacao">
+                <span class="rotulo-item">MOMENTO / REGRA:</span>
+                <strong id="quando-aplicar">--</strong>
+              </div>
+            </div>
+
+            <div class="valor-insulina" id="dose-insulina">-- UI</div>
+
+            <p class="orientacao-resultado" id="texto-orientacao">
+              O cálculo considerará sua dose-base, sua alimentação e seus registros dos dias anteriores.
+            </p>
+
+            <!-- Ação rápida para atualizar dose base -->
+            <div id="acao-ajuste-base" class="caixa-ajuste-rapido" hidden>
+              <p id="texto-ajuste-base"></p>
+              <div class="botoes-ajuste-rapido" id="container-botoes-ajuste"></div>
+            </div>
+
+            <div id="caixa-regras-ativas" class="caixa-regras-ativas" hidden>
+              <h4>Detalhamento do Cálculo e Histórico:</h4>
+              <ul id="lista-regras-ativas"></ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 2: MEU HISTÓRICO INDIVIDUAL (EDITÁVEL)
+           ========================================================= -->
+      <section id="secao-historico" hidden aria-labelledby="titulo-historico">
+        <div class="topo-secao">
+          <h2 id="titulo-historico">Histórico Privado de <span id="nome-usuario-historico">Usuário</span></h2>
+          <div class="acoes-historico">
+            <button type="button" id="btn-copiar-resumo" class="btn-secundario">Copiar para WhatsApp</button>
+            <button type="button" id="btn-imprimir" class="btn-secundario">Imprimir / Salvar PDF</button>
+          </div>
+        </div>
+
+        <!-- Cartão de Edição Rápida de Registro Passado -->
+        <article id="card-editar-registro" class="cartao cartao-edicao" hidden>
+          <h3>✏️ Alterar Registro Anterior</h3>
+          <p class="texto-apoio">Ao alterar um dado passado, os cálculos de dias seguidos e ajustes do dia seguinte são atualizados automaticamente.</p>
+          <form id="form-editar-registro" class="form-grid-2">
+            <input type="hidden" id="edit-id">
+            <div class="campo-grupo">
+              <label for="edit-data">Dia:</label>
+              <input type="date" id="edit-data" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="edit-hora">Hora:</label>
+              <input type="time" id="edit-hora" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="edit-momento">Momento:</label>
+              <select id="edit-momento">
+                <option value="Jejum (Ao acordar)">Jejum (Ao acordar)</option>
+                <option value="Noite">Noite</option>
+                <option value="Madrugada">Madrugada</option>
+                <option value="Antes do Café da Manhã">Antes do Café da Manhã</option>
+                <option value="Antes do Almoço">Antes do Almoço</option>
+                <option value="Antes do Jantar">Antes do Jantar</option>
+                <option value="2h após Café da Manhã">2h após Café da Manhã</option>
+                <option value="2h após Almoço">2h após Almoço</option>
+                <option value="2h após Jantar">2h após Jantar</option>
+              </select>
+            </div>
+            <div class="campo-grupo">
+              <label for="edit-glicemia">Glicemia (mg/dL):</label>
+              <input type="number" id="edit-glicemia" min="20" max="900" required>
+            </div>
+            <div class="campo-grupo">
+              <label for="edit-refeicao">Alimentação:</label>
+              <select id="edit-refeicao">
+                <option value="normal">Refeição normal</option>
+                <option value="sem-refeicao">Sem refeição</option>
+                <option value="comeu-mal">Comeu mal</option>
+              </select>
+            </div>
+            <div class="campo-grupo">
+              <label for="edit-dose">Anotação de Dose:</label>
+              <input type="text" id="edit-dose" required>
+            </div>
+            <div class="btn-acao-linha linha-dupla">
+              <button type="submit" class="btn-primario-grande">Salvar Alteração</button>
+              <button type="button" id="btn-cancelar-edicao" class="btn-secundario">Cancelar</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="cartao">
+          <div class="resumo-numeros" id="resumo-estatisticas"></div>
+          <div class="tabela-responsiva">
+            <table class="tabela-dados">
+              <thead>
+                <tr>
+                  <th>Dia</th>
+                  <th>Hora</th>
+                  <th>Momento</th>
+                  <th>Glicemia</th>
+                  <th>Alimentação</th>
+                  <th>Conduta / Dose</th>
+                  <th>Ações</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-historico"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 3: TABELA MÉDICA DE REFERÊNCIA
+           ========================================================= -->
+      <section id="secao-tabela" hidden aria-labelledby="titulo-tabela">
+        <h2 id="titulo-tabela">Tabela de Correção de Insulina</h2>
+        <article class="cartao">
+          <p class="texto-apoio">A coluna destacada em verde corresponde ao seu perfil ativo quando não estiver usando "Minha Tabela".</p>
+          <div class="tabela-responsiva">
+            <table class="tabela-dados" id="tabela-referencia">
+              <thead>
+                <tr>
+                  <th>Glicemia Capilar (mg/dL)</th>
+                  <th data-col="sensivel">Sensível (Idosos, magros, renais)</th>
+                  <th data-col="padrao">Padrão (Maioria dos adultos)</th>
+                  <th data-col="resistente">Resistente (Obesos, corticoide)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Até 140</strong></td>
+                  <td data-col="sensivel">0 UI</td>
+                  <td data-col="padrao">0 UI</td>
+                  <td data-col="resistente">0 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>141 – 180</strong></td>
+                  <td data-col="sensivel">0 a 1 UI</td>
+                  <td data-col="padrao">1 a 2 UI</td>
+                  <td data-col="resistente">2 a 4 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>181 – 220</strong></td>
+                  <td data-col="sensivel">1 a 2 UI</td>
+                  <td data-col="padrao">2 a 4 UI</td>
+                  <td data-col="resistente">4 a 6 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>221 – 260</strong></td>
+                  <td data-col="sensivel">2 a 3 UI</td>
+                  <td data-col="padrao">4 a 6 UI</td>
+                  <td data-col="resistente">6 a 8 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>261 – 300</strong></td>
+                  <td data-col="sensivel">3 a 4 UI</td>
+                  <td data-col="padrao">6 a 8 UI</td>
+                  <td data-col="resistente">8 a 10 UI</td>
+                </tr>
+                <tr>
+                  <td><strong>Acima de 300</strong></td>
+                  <td data-col="sensivel">4 a 6 UI</td>
+                  <td data-col="padrao">8 a 10 UI</td>
+                  <td data-col="resistente">10 a 12 UI</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- =========================================================
+           SEÇÃO 4: MINHA TABELA PERSONALIZADA (DINÂMICA E EDITÁVEL)
+           ========================================================= -->
+      <section id="secao-personalizar" hidden aria-labelledby="titulo-personalizar">
+        <h2 id="titulo-personalizar">Minha Tabela Personalizada (Lantus e Humalog)</h2>
+
+        <!-- BLOCO 1: DOSES-BASE E PARÂMETROS EDITÁVEIS -->
+        <article class="cartao" aria-labelledby="titulo-doses-base">
+          <h3 id="titulo-doses-base">1. Minhas Doses Habituais e Metas (Editável a qualquer momento)</h3>
+          <p class="texto-apoio">
+            Sempre que sua dose habitual mudar (por exemplo, após 3 a 4 dias de hiperglicemia ou nova orientação médica), altere os números abaixo. Todos os cálculos usarão os novos valores imediatamente.
+          </p>
+
+          <form id="form-config-protocolo" class="form-grid-2">
+            <div class="campo-grupo">
+              <label for="cfg-lantus-base">Lantus — Dose Habitual em Jejum (UI):</label>
+              <input type="number" id="cfg-lantus-base" min="0" max="200" step="1" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-cafe">Humalog — Dose Habitual Café da Manhã / Jejum (UI):</label>
+              <input type="number" id="cfg-humalog-cafe" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-almoco">Humalog — Dose Habitual Antes do Almoço (UI):</label>
+              <input type="number" id="cfg-humalog-almoco" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-jantar">Humalog — Dose Habitual Antes do Jantar (UI):</label>
+              <input type="number" id="cfg-humalog-jantar" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="subtitulo-bloco-form btn-acao-linha">
+              <h4>Antes das Refeições (Humalog)</h4>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-antes-cafe">Humalog — Antes do Café da Manhã (UI):</label>
+              <input type="number" id="cfg-humalog-antes-cafe" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-antes-almoco">Humalog — Antes do Almoço (UI):</label>
+              <input type="number" id="cfg-humalog-antes-almoco" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-humalog-antes-jantar">Humalog — Antes do Jantar (UI):</label>
+              <input type="number" id="cfg-humalog-antes-jantar" min="0" max="100" step="0.5" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-dias-sequencia">Dias seguidos para aumento automático de alerta:</label>
+              <select id="cfg-dias-sequencia">
+                <option value="3">3 dias seguidos</option>
+                <option value="4">4 dias seguidos</option>
+              </select>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="cfg-aumento-lantus">Aumento sugerido na Lantus após sequência &gt; 200:</label>
+              <select id="cfg-aumento-lantus">
+                <option value="1">+1 UI de Lantus</option>
+                <option value="2">+2 UI de Lantus</option>
+              </select>
+            </div>
+
+            <button type="submit" class="btn-primario-grande btn-acao-linha">
+              Salvar Minhas Doses Habituais
+            </button>
+          </form>
+        </article>
+
+        <!-- BLOCO 2: RESUMO VIVO DAS REGRAS DO PROTOCOLO -->
+        <article class="cartao" aria-labelledby="titulo-regras-tabela">
+          <h3 id="titulo-regras-tabela">2. Regras Ativas do Seu Protocolo (Lantus &amp; Humalog)</h3>
+          <p class="texto-apoio">
+            Estas regras já estão programadas no cálculo automático da aba <strong>1. Medir e Calcular</strong> e cruzam os dados com o seu histórico. Você também pode adicionar observações extras abaixo.
+          </p>
+
+          <div class="tabela-responsiva">
+            <table class="tabela-dados">
+              <thead>
+                <tr>
+                  <th>Insulina</th>
+                  <th>Quando Usar</th>
+                  <th>Hipoglicemia / Redução</th>
+                  <th>Hiperglicemia / Ajuste Histórico</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-resumo-protocolo"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <!-- BLOCO 3: OBSERVAÇÕES / REGRAS ADICIONAIS PERSONALIZADAS -->
+        <article class="cartao" aria-labelledby="titulo-regras-extras">
+          <h3 id="titulo-regras-extras">3. Anotações Extras e Observações Individuais</h3>
+          <form id="form-regra-tabela" class="form-grid-2">
+            <div class="campo-grupo">
+              <label for="regra-insulina">Insulina:</label>
+              <input type="text" id="regra-insulina" placeholder="Ex: Lantus ou Humalog" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regra-momento">Momento / Situação:</label>
+              <input type="text" id="regra-momento" placeholder="Ex: Madrugada / Antes do Almoço" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regra-condicao">Condição ou Glicemia:</label>
+              <input type="text" id="regra-condicao" placeholder="Ex: ≤ 80 mg/dL ou Dia de exercício" required>
+            </div>
+
+            <div class="campo-grupo">
+              <label for="regra-acao">Conduta:</label>
+              <input type="text" id="regra-acao" placeholder="Ex: Reduzir 4 UI na Lantus" required>
+            </div>
+
+            <button type="submit" class="btn-primario-grande btn-acao-linha">Adicionar Observação</button>
+          </form>
+
+          <div class="tabela-responsiva">
+            <table class="tabela-dados">
+              <thead>
+                <tr>
+                  <th>Insulina</th>
+                  <th>Momento</th>
+                  <th>Condição</th>
+                  <th>Conduta</th>
+                  <th>Remover</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela-regras"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <footer class="rodape">
+      <div class="container">
+        <p><strong>Aviso Importante:</strong> O GlicoHora é uma ferramenta auxiliar de registro e cálculo conforme o protocolo cadastrado por você. Sempre valide alterações contínuas de dose com seu médico.</p>
+        <p class="rodape-menor">GlicoHora — Acesso individual protegido por senha.</p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
